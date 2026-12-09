@@ -1,62 +1,64 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Koreksi PSAS Matematika VII</title>
-<meta name="claude:search" content="Aplikasi koreksi jawaban PSAS Matematika kelas VII untuk guru. Guru mengetuk tombol besar atau mengucapkan jawaban siswa untuk nomor 1 sampai 30, lalu skor dan nilai dihitung otomatis dan pilihan ganda kompleks. Mirip aplikasi koreksi lembar jawaban ujian.">
-<meta name="claude:viewport-fit-sides" content="cover">
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* Tata letak: satu kolom sempit, kartu input besar di atas, rekap per nomor di bawah. Palet hijau tua sama dengan aplikasi koreksi PAIBP. */
 :root{--paper:#F6F7F3;--card:#fff;--ink:#22282B;--mute:#5E6A66;--line:#D9E0DB;--green:#0E5A4A;--ok:#1E7A4E;--okbg:#E3F2EA;--red:#C8332B;--redbg:#FBE7E5;--amb:#9A6A12;--ambbg:#FBF0D9;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#151A19;--card:#1F2624;--ink:#E8EEEB;--mute:#9BA8A3;--line:#33403C;--green:#5CC2A3;--ok:#6BD39D;--okbg:#1C3A2C;--red:#F07167;--redbg:#3D2220;--amb:#E0B050;--ambbg:#3A311A;color-scheme:dark}}
-:root[data-theme="dark"]{--paper:#151A19;--card:#1F2624;--ink:#E8EEEB;--mute:#9BA8A3;--line:#33403C;--green:#5CC2A3;--ok:#6BD39D;--okbg:#1C3A2C;--red:#F07167;--redbg:#3D2220;--amb:#E0B050;--ambbg:#3A311A;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Lexend,system-ui,sans-serif}
-main{max-width:560px;margin:0 auto;padding-block:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-h1{font-size:1.25rem;margin:4px 0 2px;color:var(--green);text-wrap:balance}
+main{max-width:560px;margin:0 auto;padding:16px}
+h1{font-size:1.25rem;margin:4px 0 2px;color:var(--green)}
 p.sub{margin:0 0 14px;color:var(--mute);font-size:.9rem}
 button{font:inherit;border:0;border-radius:14px;padding:14px;cursor:pointer;touch-action:manipulation;user-select:none}
 button:active{transform:scale(.98)}
-button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 .sec{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 .cta-big{width:100%;margin-top:8px;padding:18px 16px;background:var(--okbg);color:var(--green);border:2px solid var(--green);font-weight:700;font-size:1.12rem}
+.cta-save{width:100%;padding:16px;background:var(--green);color:#fff;font-weight:700;font-size:1.05rem}
+.cta-save:disabled{opacity:.5;pointer-events:none}
 
-.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 6px}
-.pick label{display:block;font-size:.85rem;color:var(--mute);min-width:0}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 8px}
+.pick label{display:block;font-size:.85rem;color:var(--mute)}
 .pick select{display:block;width:100%;margin-top:4px;padding:12px 10px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px}
+
+.student-bar{padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:.9rem;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.student-bar b{color:var(--green)}
+.sync-pill{font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--paper);color:var(--mute);white-space:nowrap}
+.sync-pill.ok{background:var(--okbg);color:var(--ok)}
+.sync-pill.err{background:var(--redbg);color:var(--red)}
+.sync-pill.wait{background:var(--ambbg);color:var(--amb)}
 
 .score{display:flex;align-items:center;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
 .nilai{font-size:2.6rem;font-weight:700;color:var(--red);line-height:1;border:3px solid var(--red);border-radius:50%;width:112px;height:112px;display:grid;place-items:center;transform:rotate(-6deg);flex-shrink:0;font-variant-numeric:tabular-nums}
 .score b{font-size:1.1rem}.score small{display:block;color:var(--mute)}
-.score>div:last-child{min-width:0}
 
 .padcard{background:var(--card);border:2px solid var(--green);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 6px 20px rgba(0,0,0,.06)}
 .padtop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;flex-wrap:wrap}
-.padnum{font-size:1.25rem;font-weight:700;color:var(--green);min-width:0}
+.padnum{font-size:1.25rem;font-weight:700;color:var(--green)}
 .padbadge{font-size:.82rem;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--okbg);color:var(--green);font-variant-numeric:tabular-nums}
 .padsub{font-size:.88rem;color:var(--mute);margin-bottom:14px}
 
 .biggrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.bigbtn{min-height:80px;padding:16px 10px;font-size:1.65rem;font-weight:700;border-radius:16px;background:var(--paper);border:2.5px solid var(--line);color:var(--ink);display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2}
+.bigbtn{min-height:80px;padding:16px 10px;font-size:1.65rem;font-weight:700;border-radius:16px;background:var(--paper);border:2.5px solid var(--line);color:var(--ink);display:flex;align-items:center;justify-content:center;text-align:center}
 .bigbtn.word{font-size:1.3rem;min-height:86px}
 .bigbtn.on{background:var(--green);border-color:var(--green);color:#fff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bigbtn.on{color:#0B1412}}
-:root[data-theme="dark"] .bigbtn.on{color:#0B1412}
 
 .padnav{display:grid;grid-template-columns:1fr 1.3fr;gap:10px;margin-top:14px}
 .navbtn{min-height:54px;padding:12px;font-size:.95rem;font-weight:700;border-radius:12px;background:var(--paper);border:1.5px solid var(--line);color:var(--ink)}
 .navbtn:disabled{opacity:.4;pointer-events:none}
 
-.vbar{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--paper);border:1px solid var(--line);font-size:.85rem;color:var(--mute);overflow-wrap:anywhere}
+.vbar{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--paper);border:1px solid var(--line);font-size:.85rem;color:var(--mute)}
 .vbtn{padding:8px 12px;font-size:.85rem;font-weight:700;border-radius:99px;background:var(--paper);border:1.5px solid var(--line);color:var(--ink);display:inline-flex;align-items:center;gap:6px}
 .vbtn.on{background:var(--redbg);border-color:var(--red);color:var(--red)}
 .dot{width:9px;height:9px;border-radius:50%;background:currentColor;display:inline-block}
-.vbtn.on .dot{animation:pulse 1s infinite}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
-@media (prefers-reduced-motion:reduce){.vbtn.on .dot{animation:none}button:active{transform:none}}
 
 h2{font-size:1rem;margin:18px 0 6px}
 .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.q{padding:10px 2px;border-radius:10px;text-align:center;font-size:.85rem;border:1px solid var(--line);background:var(--card);color:var(--ink);min-width:0}
-.q span{display:block;font-weight:700;font-size:1rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.q{padding:10px 2px;border-radius:10px;text-align:center;font-size:.85rem;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.q span{display:block;font-weight:700;font-size:1rem;font-variant-numeric:tabular-nums}
 .q.ok{background:var(--okbg);border-color:var(--ok)}
 .q.part{background:var(--ambbg);border-color:var(--amb)}
 .q.no{background:var(--redbg);border-color:var(--red)}
@@ -64,63 +66,81 @@ h2{font-size:1rem;margin:18px 0 6px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:var(--mute);margin:8px 0 0}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;border:1px solid var(--line);vertical-align:-1px}
 .note{font-size:.85rem;color:var(--mute)}
-.row{margin:12px 0}
+.row{margin:10px 0}
 .row .sec{width:100%;font-weight:700}
 .row .sec.warn{color:var(--red);border-color:var(--red)}
 
 .keybox{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .keybox summary{cursor:pointer;font-weight:700;color:var(--green)}
 .keylist{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px;font-size:.82rem}
-.kc{padding:6px 2px;border:1px solid var(--line);border-radius:8px;text-align:center;background:var(--paper);min-width:0;overflow-wrap:anywhere}
+.kc{padding:6px 2px;border:1px solid var(--line);border-radius:8px;text-align:center;background:var(--paper)}
 .kc b{display:block;color:var(--mute);font-weight:500;font-size:.75rem}
 </style>
-
+</head>
+<body>
 <main>
 <h1>Koreksi PSAS Matematika VII</h1>
 <p class="sub">Nomor 1–30 • skor maksimal 36 • nilai = skor ÷ 36 × 100</p>
+
 <div class="pick">
-<label for="kelas">Kelas<select id="kelas"></select></label>
-<label for="absen">No. absen<select id="absen"></select></label>
+  <label for="kelas">Kelas<select id="kelas"></select></label>
+  <label for="absen">No. absen<select id="absen"></select></label>
+</div>
+
+<div class="student-bar">
+  <span id="studentName">Pilih kelas &amp; absen</span>
+  <span class="sync-pill" id="syncStatus">Belum tertaut</span>
 </div>
 
 <section id="start">
-<p class="note">Baca jawaban siswa dari lembar jawaban, lalu ketuk atau ucapkan jawabannya nomor demi nomor. Soal uraian tidak dikoreksi di sini.</p>
-<button class="cta-big" id="bigStart" type="button">Mulai dengan tombol besar (No. 1–30)</button>
-<button class="sec" id="voiceStart" type="button" style="width:100%;margin-top:8px" hidden>Isi jawaban pakai suara</button>
+  <p class="note">Pilih kelas dan absen agar nama siswa muncul &amp; nilai otomatis masuk ke spreadsheet.</p>
+  <button class="cta-big" id="bigStart" type="button">Mulai dengan tombol besar (No. 1–30)</button>
+  <button class="sec" id="voiceStart" type="button" style="width:100%;margin-top:8px" hidden>Isi jawaban pakai suara</button>
 </section>
 
 <section id="res" hidden>
-<div class="score"><div class="nilai" id="nilai">0</div><div><small id="who"></small><b id="benar"></b><small id="detail"></small></div></div>
+  <div class="score">
+    <div class="nilai" id="nilai">0</div>
+    <div><small id="who"></small><b id="benar"></b><small id="detail"></small></div>
+  </div>
 
-<div class="padcard" id="padBox">
-  <div class="padtop">
-    <div class="padnum" id="pnum">Nomor 1</div>
-    <div style="display:flex;align-items:center;gap:6px">
-      <button class="vbtn" id="vtoggle" type="button" hidden><span class="dot"></span><span id="vlbl">Suara</span></button>
-      <span class="padbadge" id="pprog">0 / 30</span>
+  <div class="padcard" id="padBox">
+    <div class="padtop">
+      <div class="padnum" id="pnum">Nomor 1</div>
+      <div style="display:flex;align-items:center;gap:6px">
+        <button class="vbtn" id="vtoggle" type="button" hidden><span class="dot"></span><span id="vlbl">Suara</span></button>
+        <span class="padbadge" id="pprog">0 / 30</span>
+      </div>
     </div>
-  </div>
-  <div class="padsub" id="psub"></div>
+    <div class="padsub" id="psub"></div>
     <div class="biggrid" id="bigBtns"></div>
-  <div class="padnav">
-    <button class="navbtn" type="button" id="pPrev">← Mundur</button>
-    <button class="navbtn" type="button" id="pSkip">Lewati / Kosong →</button>
+    <div class="padnav">
+      <button class="navbtn" type="button" id="pPrev">← Mundur</button>
+      <button class="navbtn" type="button" id="pSkip">Lewati / Kosong →</button>
+    </div>
+    <div class="vbar" id="vbar" hidden><span id="vstat"></span></div>
   </div>
-  <div class="vbar" id="vbar" hidden><span id="vstat"></span></div>
-</div>
 
-<p class="note">Ketuk nomor mana saja di bawah untuk langsung pindah ke nomor itu.</p>
-<h2>Hasil per nomor</h2>
-<div class="grid" id="grid"></div>
-<div class="legend"><span><i style="background:var(--okbg);border-color:var(--ok)"></i>Skor penuh</span><span><i style="background:var(--ambbg);border-color:var(--amb)"></i>Sebagian</span><span><i style="background:var(--redbg);border-color:var(--red)"></i>Nol</span></div>
-<div class="row"><button class="sec" id="next" type="button">Siswa berikutnya</button></div>
+  <div class="row"><button class="cta-save" id="saveBtn" type="button">Simpan ke Spreadsheet</button></div>
+  <div class="row"><button class="sec" id="next" type="button">Siswa berikutnya</button></div>
+
+  <p class="note">Ketuk nomor mana saja di bawah untuk langsung pindah ke nomor itu.</p>
+  <h2>Hasil per nomor</h2>
+  <div class="grid" id="grid"></div>
+  <div class="legend">
+    <span><i style="background:var(--okbg);border-color:var(--ok)"></i>Skor penuh</span>
+    <span><i style="background:var(--ambbg);border-color:var(--amb)"></i>Sebagian</span>
+    <span><i style="background:var(--redbg);border-color:var(--red)"></i>Nol</span>
+  </div>
 </section>
 
 <details class="keybox"><summary>Kunci jawaban</summary><div class="keylist" id="keylist"></div></details>
 </main>
 
 <script>
-// ===== Data penilaian (bagian murni, dites terpisah) =====
+// TEMPLE URL WEB APP GOOGLE APPS SCRIPT DI SINI:
+const GAS_URL = https://script.google.com/macros/s/AKfycbw7U86K-tqnce2GB9Wk1YVmNrdtzjI1D_59dwYOKcjSbv18Dli4WIrKqZVzjMZBk6bI/exec;
+
 const KEY={1:"B",2:"C",3:"C",4:"BSB",5:"AD",6:"C",7:"BSB",8:"B",9:"A",10:"D",11:"C",12:"C",13:"D",14:"C",15:"SBB",16:"B",17:"D",18:"B",19:"B",20:"B",21:"C",22:"C",23:"A",24:"C",25:"BSB",26:"C",27:"B",28:"B",29:"BBS",30:"A"};
 const BSN=[4,7,15,25,29];
 const ITEMS=[];
@@ -136,14 +156,105 @@ function score(it){const a=ans[it.n];
   if(it.t==="pgk"){const k=KEY[it.n];if(a===k)return 2;if(a.length===1&&k.includes(a))return 1;return 0}
   return 0}
 function isFilled(it){const a=ans[it.n];return it.t==="bs"?!a.includes("_"):a!==""}
-// ===== akhir bagian murni =====
 
 const $=id=>document.getElementById(id);
-let idx=0,doneAll=false,stepToken=0;
+let idx=0,doneAll=false,stepToken=0,currentStudent="",lastSavedSig="";
 const TYPE_DESC={pg:"Pilihan Ganda • ketuk 1 jawaban",pgk:"PG Kompleks • pilih semua jawaban yang benar, lalu Lanjut"};
 resetAns();
 
-// Bip lembut
+function setSync(text,type=""){
+  const el=$("syncStatus");
+  el.textContent=text;
+  el.className="sync-pill"+(type?" "+type:"");
+}
+
+function getTotals(){
+  let tot=0;const g={pg:0,bs:0,pgk:0};
+  for(const it of ITEMS){const sc=score(it);tot+=sc;g[it.t]+=sc}
+  const nilai=Math.round(tot/MAXTOTAL*1000)/10;
+  return {tot,g,nilai};
+}
+
+async function lookupStudent(){
+  const kelas=$("kelas").value,absen=$("absen").value;
+  currentStudent="";lastSavedSig="";
+  if(!kelas||!absen){
+    $("studentName").textContent="Pilih kelas & absen";
+    setSync("Belum dipilih","");
+    if(!$("res").hidden)show();
+    return;
+  }
+  if(!GAS_URL||GAS_URL.includes("PASTE_URL")){
+    $("studentName").innerHTML=`<b>${kelas} • Absen ${absen}</b>`;
+    setSync("URL Script belum diisi","err");
+    if(!$("res").hidden)show();
+    return;
+  }
+  $("studentName").textContent="Mencari nama siswa...";
+  setSync("Memuat...","wait");
+  try{
+    const res=await fetch(`${GAS_URL}?kelas=${encodeURIComponent(kelas)}&absen=${encodeURIComponent(absen)}`);
+    const data=await res.json();
+    if(data.ok){
+      currentStudent=data.nama||"";
+      const prev=data.nilai!==""&&data.nilai!=null?` (Nilai lama: ${String(data.nilai).replace(".",",")})`:"";
+      $("studentName").innerHTML=`<b>${currentStudent}</b>${prev}`;
+      setSync("Terhubung ✓","ok");
+    }else{
+      $("studentName").textContent=data.error||"Siswa tidak ditemukan";
+      setSync("Tidak ditemukan","err");
+    }
+  }catch(e){
+    $("studentName").textContent=`${kelas} • Absen ${absen}`;
+    setSync("Gagal cek nama","err");
+  }
+  if(!$("res").hidden)show();
+}
+
+async function saveToSheet(silent=false){
+  const kelas=$("kelas").value,absen=$("absen").value;
+  if(!kelas||!absen){
+    if(!silent)alert("Pilih Kelas dan No. Absen terlebih dahulu.");
+    setSync("Pilih kelas & absen","err");
+    return;
+  }
+  if(!GAS_URL||GAS_URL.includes("PASTE_URL")){
+    if(!silent)alert("Tempel URL Web App Google Apps Script di kode HTML terlebih dahulu.");
+    return;
+  }
+  const {tot,nilai}=getTotals();
+  const sig=`${kelas}-${absen}-${tot}`;
+  if(silent&&sig===lastSavedSig)return;
+
+  $("saveBtn").disabled=true;
+  $("saveBtn").textContent="Menyimpan...";
+  setSync("Menyimpan...","wait");
+  try{
+    const res=await fetch(GAS_URL,{
+      method:"POST",
+      headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify({kelas,absen:Number(absen),skor:tot,nilai})
+    });
+    const data=await res.json();
+    if(data.ok){
+      lastSavedSig=sig;
+      currentStudent=data.nama||currentStudent;
+      $("studentName").innerHTML=`<b>${currentStudent}</b> (Nilai: ${String(nilai).replace(".",",")})`;
+      setSync("Tersimpan ✓","ok");
+      $("saveBtn").textContent="Tersimpan ke Spreadsheet ✓";
+      show();
+    }else{
+      setSync("Gagal simpan","err");
+      $("saveBtn").textContent="Gagal — Coba Simpan Lagi";
+    }
+  }catch(e){
+    setSync("Error koneksi","err");
+    $("saveBtn").textContent="Gagal — Coba Simpan Lagi";
+  }finally{
+    $("saveBtn").disabled=false;
+  }
+}
+
 let actx=null;
 function beep(ok=true){try{
   if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();
@@ -159,8 +270,10 @@ function setBS(n,sub,v){const a=ans[n].split("");a[sub]=v;ans[n]=a.join("")}
 function clearStep(){const s=STEPS[idx],it=s.it;if(it.t==="bs")setBS(it.n,s.sub,"_");else ans[it.n]=""}
 function goTo(i){
   stepToken++;
-  if(i>=STEPS.length){idx=STEPS.length-1;doneAll=true;stopVoice()}
-  else{idx=Math.max(0,i);doneAll=false}
+  if(i>=STEPS.length){
+    idx=STEPS.length-1;doneAll=true;stopVoice();
+    saveToSheet(true);
+  }else{idx=Math.max(0,i);doneAll=false}
   renderPad();show();
 }
 function advanceNext(){const tok=++stepToken;setTimeout(()=>{if(tok!==stepToken)return;goTo(idx+1)},130)}
@@ -174,7 +287,7 @@ function renderPad(){
 
   if(doneAll){
     $("pnum").textContent="Selesai, 30 nomor";
-    $("psub").textContent="Nilai akhir tampil di atas. Ketuk nomor di bawah atau tombol Mundur untuk koreksi.";
+    $("psub").textContent="Nilai akhir tampil di atas. Klik Simpan ke Spreadsheet jika belum otomatis tersimpan.";
   }else{
     $("pnum").textContent=it.t==="bs"?`Nomor ${it.n} • Pernyataan ${"ABC"[s.sub]}`:`Nomor ${it.n}`;
     $("psub").textContent=it.t==="bs"?`Benar / Salah • pernyataan ${"ABC"[s.sub]} dari 3`
@@ -186,11 +299,11 @@ function renderPad(){
   if(it.t==="bs")opts=["B","S"];
   const on=o=>it.t==="pgk"?a.includes(o):it.t==="bs"?a[s.sub]===o:a===o;
   const box=$("bigBtns");
-  box.className="biggrid";
   box.innerHTML=opts.map(o=>`<button type="button" class="bigbtn${it.t==="bs"?" word":""}${on(o)?" on":""}" data-o="${o}">${it.t==="bs"?lab[o]:o}</button>`).join("");
   box.querySelectorAll(".bigbtn").forEach(btn=>{
     btn.onclick=()=>{
       const o=btn.dataset.o;doneAll=false;beep(true);
+      $("saveBtn").textContent="Simpan ke Spreadsheet";
       if(it.t==="pgk"){
         const set=new Set(a.split("").filter(Boolean));
         if(set.has(o))set.delete(o);else set.add(o);
@@ -218,36 +331,33 @@ $("pSkip").onclick=()=>{
 const fmt=x=>String(x).replace(".",",");
 function show(){
   $("start").hidden=true;$("res").hidden=false;
-  let tot=0,h="";const g={pg:0,bs:0,pgk:0};
-  const curN=doneAll?-1:STEPS[idx].it.n;
+  const {tot,g,nilai}=getTotals();
+  let h="";const curN=doneAll?-1:STEPS[idx].it.n;
   for(const it of ITEMS){
-    const a=ans[it.n],sc=score(it);tot+=sc;g[it.t]+=sc;
+    const a=ans[it.n],sc=score(it);
     const blank=it.t==="bs"?a==="___":a==="";
     const cls=blank?"":sc===it.max?"ok":sc>0?"part":"no";
     const txt=it.t==="bs"?a.replace(/_/g,"·"):(a||"–");
     h+=`<button type="button" class="q ${cls}${curN===it.n?" cur":""}" data-n="${it.n}">${it.n}<span>${txt}</span></button>`;
   }
   $("grid").innerHTML=h;
-  $("nilai").textContent=fmt(Math.round(tot/MAXTOTAL*1000)/10);
-  $("who").textContent=`${$("kelas").value||"Kelas ?"} • Absen ${$("absen").value||"?"}`;
+  $("nilai").textContent=fmt(nilai);
+  const k=$("kelas").value||"Kelas ?",ab=$("absen").value||"?";
+  $("who").textContent=`${k} • Absen ${ab}${currentStudent?" • "+currentStudent:""}`;
   $("benar").textContent=`Skor ${tot} dari ${MAXTOTAL}`;
   $("detail").textContent=`PG ${g.pg}/24 • Benar-Salah ${g.bs}/10 • Kompleks ${g.pgk}/2`;
   $("grid").querySelectorAll(".q").forEach(e=>e.onclick=()=>{goTo(STEP_OF[+e.dataset.n]);$("padBox").scrollIntoView({behavior:"smooth",block:"nearest"})});
 }
 
-// ===== Suara (capability dictation) =====
 const LETTER_MAP={a:"A",ah:"A",ha:"A",aa:"A",alfa:"A",ayam:"A",b:"B",be:"B",beh:"B",bi:"B",bay:"B",beta:"B",bebek:"B",bola:"B",c:"C",ce:"C",ceh:"C",si:"C",se:"C",caca:"C",cicak:"C",d:"D",de:"D",deh:"D",di:"D",delta:"D",domba:"D"};
 let dict=null,voiceOn=false;
-
 function setVstat(t){$("vstat").textContent=t;$("vbar").hidden=!(voiceOn||t)}
 function updateVoiceUI(state,reason){
   voiceOn=state!=="idle";
   $("vtoggle").classList.toggle("on",voiceOn);
   $("vlbl").textContent=state==="listening"?"Mendengarkan...":state==="starting"?"Menyiapkan...":state==="finishing"?"Selesai...":"Suara";
-  if(state==="listening")setVstat('Sebut jawaban, misalnya "B", "benar salah benar", atau "nomor 12". Perintah: "kosong", "kembali", "lanjut", "selesai".');
-  else if(state==="idle"){
-    setVstat(reason==="not_granted"?"Izin suara ditolak. Pakai tombol besar.":reason==="rate_limited"?"Suara sedang sibuk. Coba lagi sebentar.":reason==="upstream_error"?"Suara gagal. Coba lagi.":"");
-  }
+  if(state==="listening")setVstat('Sebut jawaban: "B", "benar salah benar", atau "nomor 12".');
+  else if(state==="idle")setVstat(reason==="not_granted"?"Izin suara ditolak.":"");
 }
 async function initVoice(){
   try{dict=window.claude&&window.claude.use?await window.claude.use("dictation"):null}catch(e){dict=null}
@@ -257,12 +367,8 @@ async function initVoice(){
   dict.onPartial(e=>{if(e.text&&voiceOn)setVstat("Terdengar: "+e.text)});
   dict.onFinal(e=>{if(!processVoice(e.text)&&e.text.trim())setVstat("Terdengar: "+e.text.trim()+" • ulangi")});
 }
-function startVoice(){
-  if(!dict)return;
-  dict.start().catch(e=>{if(e&&e.code==="not_granted")setVstat("Izin suara ditolak. Pakai tombol besar.");else if(e&&e.code==="rate_limited")setVstat("Suara sedang sibuk. Coba lagi sebentar.");else if(e&&e.code!=="stopped"&&e.code!=="dismissed")setVstat("Suara tidak bisa dimulai.")});
-}
-function stopVoice(){if(dict&&dict.active()){dict.stop().catch(()=>{})}}
-
+function startVoice(){if(dict)dict.start().catch(()=>{})}
+function stopVoice(){if(dict&&dict.active())dict.stop().catch(()=>{})}
 function processVoice(raw){
   const toks=raw.toLowerCase().replace(/[.,!?'"\-]/g," ").replace(/\s+/g," ").trim().split(" ").filter(Boolean);
   if(!toks.length)return false;
@@ -271,51 +377,47 @@ function processVoice(raw){
     if(doneAll)break;
     const w=toks[k],s=STEPS[idx],it=s.it;
     if(/^(selesai|berhenti|stop|tutup)$/.test(w)){stopVoice();return true}
-    if(/^(kembali|sebelumnya|mundur)$/.test(w)){$("pPrev").click();log.push(`kembali ke nomor ${STEPS[idx].it.n}`);handled=true;continue}
-    if(/^(kosong|lewati|skip)$/.test(w)){clearStep();beep(false);log.push(`nomor ${it.n} kosong`);goTo(idx+1);handled=true;continue}
+    if(/^(kembali|sebelumnya|mundur)$/.test(w)){$("pPrev").click();handled=true;continue}
+    if(/^(kosong|lewati|skip)$/.test(w)){clearStep();beep(false);goTo(idx+1);handled=true;continue}
     if(/^(lanjut|selanjutnya|next)$/.test(w)){beep(true);goTo(idx+1);handled=true;continue}
     if(/^(nomor|no|soal)$/.test(w)&&toks[k+1]&&/^\d{1,2}$/.test(toks[k+1])){
-      const t=+toks[k+1];if(t>=1&&t<=ITEMS.length){beep(true);goTo(STEP_OF[t]);log.push(`pindah ke nomor ${t}`);k++;handled=true;continue}
+      const t=+toks[k+1];if(t>=1&&t<=ITEMS.length){beep(true);goTo(STEP_OF[t]);k++;handled=true;continue}
     }
-    if(it.t==="pg"){
-      const m=LETTER_MAP[w];
-      if(m){ans[it.n]=m;beep(true);log.push(`${it.n}: ${m}`);goTo(idx+1);handled=true}
-    }else if(it.t==="pgk"){
-      const m=LETTER_MAP[w];
-      if(m&&!ans[it.n].includes(m)){ans[it.n]=(ans[it.n]+m).split("").sort().join("");beep(true);log.push(`${it.n}: ${ans[it.n]} (sebut "lanjut")`);renderPad();show();handled=true}
-    }else if(it.t==="bs"){
-      const v=/^(benar|betul|be|beh|bi|b)$/.test(w)?"B":/^(salah|es|sa|s)$/.test(w)?"S":"";
-      if(v){setBS(it.n,s.sub,v);beep(true);log.push(`${it.n}${"abc"[s.sub]}: ${v==="B"?"Benar":"Salah"}`);goTo(idx+1);handled=true}
-    }
+    if(it.t==="pg"){const m=LETTER_MAP[w];if(m){ans[it.n]=m;beep(true);log.push(`${it.n}: ${m}`);goTo(idx+1);handled=true}}
+    else if(it.t==="pgk"){const m=LETTER_MAP[w];if(m&&!ans[it.n].includes(m)){ans[it.n]=(ans[it.n]+m).split("").sort().join("");beep(true);log.push(`${it.n}: ${ans[it.n]}`);renderPad();show();handled=true}}
+    else if(it.t==="bs"){const v=/^(benar|betul|be|beh|bi|b)$/.test(w)?"B":/^(salah|es|sa|s)$/.test(w)?"S":"";if(v){setBS(it.n,s.sub,v);beep(true);log.push(`${it.n}${"abc"[s.sub]}: ${v}`);goTo(idx+1);handled=true}}
   }
   if(handled&&log.length)setVstat(log.join(" • "));
   return handled;
 }
 
-// ===== Tombol utama =====
-function startBigButtons(){resetAns();goTo(0);window.scrollTo({top:0,behavior:"smooth"})}
+function startBigButtons(){
+  resetAns();lastSavedSig="";
+  $("saveBtn").textContent="Simpan ke Spreadsheet";
+  goTo(0);window.scrollTo({top:0,behavior:"smooth"});
+}
 $("bigStart").onclick=()=>startBigButtons();
 $("voiceStart").onclick=()=>{startVoice();startBigButtons()};
 $("vtoggle").onclick=()=>{if(!dict)return;if(dict.active())stopVoice();else startVoice()};
+$("saveBtn").onclick=()=>saveToSheet(false);
 
 let rt=0;
 $("next").onclick=()=>{
   const b=$("next");
-  if(!rt){b.textContent="Ketuk lagi: nilai siswa ini dihapus";b.classList.add("warn");rt=setTimeout(()=>{rt=0;b.textContent="Siswa berikutnya";b.classList.remove("warn")},3000);return}
+  if(!rt){b.textContent="Ketuk lagi: lanjut siswa berikutnya";b.classList.add("warn");rt=setTimeout(()=>{rt=0;b.textContent="Siswa berikutnya";b.classList.remove("warn")},3000);return}
   clearTimeout(rt);rt=0;b.textContent="Siswa berikutnya";b.classList.remove("warn");
-  const ab=$("absen");if(ab.value&&+ab.value<32)ab.value=String(+ab.value+1);
+  const ab=$("absen");
+  if(ab.value&&+ab.value<32){ab.value=String(+ab.value+1);lookupStudent();}
   startBigButtons();
 };
 
-// Pilihan kelas dan absen
 $("kelas").innerHTML='<option value="">Pilih kelas</option>'+"ABCDEF".split("").map(c=>`<option value="7${c}">7${c}</option>`).join("");
 $("absen").innerHTML='<option value="">Pilih absen</option>'+[...Array(32)].map((_,i)=>`<option value="${i+1}">${i+1}</option>`).join("");
-$("kelas").onchange=$("absen").onchange=()=>{if(!$("res").hidden)show()};
+$("kelas").onchange=$("absen").onchange=()=>lookupStudent();
 
-// Kunci jawaban
 $("keylist").innerHTML=ITEMS.map(it=>{const k=KEY[it.n];const v=it.t==="bs"?k.split("").join("-"):it.t==="pgk"?k.split("").join(", "):k;return `<div class="kc"><b>${it.n}</b>${v}</div>`}).join("");
 
 initVoice();
 </script>
-
-</body></html>
+</body>
+</html>
