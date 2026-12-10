@@ -56,13 +56,16 @@ button:active{transform:scale(.98)}
 .dot{width:9px;height:9px;border-radius:50%;background:currentColor;display:inline-block}
 
 h2{font-size:1rem;margin:18px 0 6px}
-.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.q{padding:10px 2px;border-radius:10px;text-align:center;font-size:.85rem;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-.q span{display:block;font-weight:700;font-size:1rem;font-variant-numeric:tabular-nums}
-.q.ok{background:var(--okbg);border-color:var(--ok)}
-.q.part{background:var(--ambbg);border-color:var(--amb)}
-.q.no{background:var(--redbg);border-color:var(--red)}
-.q.cur{outline:3px solid var(--green);outline-offset:1px}
+.sheet{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.scol{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);min-width:0}
+.sr{display:grid;grid-template-columns:2.7em repeat(4,1fr);align-items:stretch;width:100%;padding:0;margin:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--card);color:var(--ink);font-size:.8rem;text-align:center;line-height:1.2}
+.scol>.sr:last-child{border-bottom:0}
+.sr b{padding:7px 2px 7px 6px;text-align:left;font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums}
+.sc{font-style:normal;padding:7px 0;border-left:1px solid var(--line);min-width:0}
+.sc.ok{background:var(--okbg);color:var(--ok);font-weight:700;box-shadow:inset 0 0 0 2px var(--ok)}
+.sc.no{background:var(--redbg);color:var(--red);font-weight:700;box-shadow:inset 0 0 0 2px var(--red)}
+.sc.miss{outline:2px dashed var(--ok);outline-offset:-4px}
+.sr.cur{outline:3px solid var(--green);outline-offset:-3px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:var(--mute);margin:8px 0 0}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;border:1px solid var(--line);vertical-align:-1px}
 .note{font-size:.85rem;color:var(--mute)}
@@ -72,9 +75,6 @@ h2{font-size:1rem;margin:18px 0 6px}
 
 .keybox{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .keybox summary{cursor:pointer;font-weight:700;color:var(--green)}
-.keylist{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px;font-size:.82rem}
-.kc{padding:6px 2px;border:1px solid var(--line);border-radius:8px;text-align:center;background:var(--paper)}
-.kc b{display:block;color:var(--mute);font-weight:500;font-size:.75rem}
 </style>
 </head>
 <body>
@@ -126,15 +126,15 @@ h2{font-size:1rem;margin:18px 0 6px}
 
   <p class="note">Ketuk nomor mana saja di bawah untuk langsung pindah ke nomor itu.</p>
   <h2>Hasil per nomor</h2>
-  <div class="grid" id="grid"></div>
+  <div class="sheet" id="grid"></div>
   <div class="legend">
-    <span><i style="background:var(--okbg);border-color:var(--ok)"></i>Skor penuh</span>
-    <span><i style="background:var(--ambbg);border-color:var(--amb)"></i>Sebagian</span>
-    <span><i style="background:var(--redbg);border-color:var(--red)"></i>Nol</span>
+    <span><i style="background:var(--okbg);border-color:var(--ok)"></i>Benar</span>
+    <span><i style="background:var(--redbg);border-color:var(--red)"></i>Salah</span>
+    <span><i style="border:2px dashed var(--ok)"></i>Kunci yang terlewat</span>
   </div>
 </section>
 
-<details class="keybox"><summary>Kunci jawaban</summary><div class="keylist" id="keylist"></div></details>
+<details class="keybox"><summary>Kunci jawaban</summary><div class="sheet" id="keylist"></div></details>
 </main>
 
 <script>
@@ -332,21 +332,43 @@ const fmt=x=>String(x).replace(".",",");
 function show(){
   $("start").hidden=true;$("res").hidden=false;
   const {tot,g,nilai}=getTotals();
-  let h="";const curN=doneAll?-1:STEPS[idx].it.n;
-  for(const it of ITEMS){
-    const a=ans[it.n],sc=score(it);
-    const blank=it.t==="bs"?a==="___":a==="";
-    const cls=blank?"":sc===it.max?"ok":sc>0?"part":"no";
-    const txt=it.t==="bs"?a.replace(/_/g,"·"):(a||"–");
-    h+=`<button type="button" class="q ${cls}${curN===it.n?" cur":""}" data-n="${it.n}">${it.n}<span>${txt}</span></button>`;
-  }
-  $("grid").innerHTML=h;
+  $("grid").innerHTML=sheetHTML("hasil");
   $("nilai").textContent=fmt(nilai);
   const k=$("kelas").value||"Kelas ?",ab=$("absen").value||"?";
   $("who").textContent=`${k} • Absen ${ab}${currentStudent?" • "+currentStudent:""}`;
   $("benar").textContent=`Skor ${tot} dari ${MAXTOTAL}`;
   $("detail").textContent=`PG ${g.pg}/24 • Benar-Salah ${g.bs}/10 • Kompleks ${g.pgk}/2`;
-  $("grid").querySelectorAll(".q").forEach(e=>e.onclick=()=>{goTo(STEP_OF[+e.dataset.n]);$("padBox").scrollIntoView({behavior:"smooth",block:"nearest"})});
+  $("grid").querySelectorAll(".sr").forEach(e=>e.onclick=()=>{goTo(+e.dataset.i);$("padBox").scrollIntoView({behavior:"smooth",block:"nearest"})});
+}
+
+// Pola lembar jawaban: satu baris per jawaban, B/S per pernyataan
+const ROWS=[];
+ITEMS.forEach(it=>{
+  if(it.t==="bs"){for(let s=0;s<3;s++)ROWS.push({it,sub:s,label:`${it.n}.${"ABC"[s]}`,opts:["B","S"]})}
+  else ROWS.push({it,sub:-1,label:`${it.n}.`,opts:["A","B","C","D"]});
+});
+function sheetHTML(mode){
+  const row=r=>{
+    const it=r.it,a=ans[it.n],k=KEY[it.n];
+    const answered=it.t==="bs"?a[r.sub]!=="_":a!=="";
+    const cur=mode==="hasil"&&!doneAll&&STEPS[idx].it.n===it.n&&(r.sub<0||STEPS[idx].sub===r.sub);
+    const cells=[0,1,2,3].map(i=>{
+      const o=r.opts[i];
+      if(o===undefined)return '<i class="sc"></i>';
+      const inKey=it.t==="bs"?k[r.sub]===o:it.t==="pgk"?k.includes(o):k===o;
+      let cls="";
+      if(mode==="kunci")cls=inKey?"ok":"";
+      else{
+        const chosen=it.t==="bs"?a[r.sub]===o:it.t==="pgk"?a.includes(o):a===o;
+        cls=chosen?(inKey?"ok":"no"):(inKey&&answered?"miss":"");
+      }
+      return `<i class="sc ${cls}">${o}</i>`;
+    }).join("");
+    const i=STEP_OF[it.n]+Math.max(r.sub,0);
+    return mode==="hasil"?`<button type="button" class="sr${cur?" cur":""}" data-i="${i}"><b>${r.label}</b>${cells}</button>`:`<div class="sr"><b>${r.label}</b>${cells}</div>`;
+  };
+  const half=Math.ceil(ROWS.length/2);
+  return `<div class="scol">${ROWS.slice(0,half).map(row).join("")}</div><div class="scol">${ROWS.slice(half).map(row).join("")}</div>`;
 }
 
 const LETTER_MAP={a:"A",ah:"A",ha:"A",aa:"A",alfa:"A",ayam:"A",b:"B",be:"B",beh:"B",bi:"B",bay:"B",beta:"B",bebek:"B",bola:"B",c:"C",ce:"C",ceh:"C",si:"C",se:"C",caca:"C",cicak:"C",d:"D",de:"D",deh:"D",di:"D",delta:"D",domba:"D"};
@@ -415,7 +437,7 @@ $("kelas").innerHTML='<option value="">Pilih kelas</option>'+"ABCDEF".split("").
 $("absen").innerHTML='<option value="">Pilih absen</option>'+[...Array(32)].map((_,i)=>`<option value="${i+1}">${i+1}</option>`).join("");
 $("kelas").onchange=$("absen").onchange=()=>lookupStudent();
 
-$("keylist").innerHTML=ITEMS.map(it=>{const k=KEY[it.n];const v=it.t==="bs"?k.split("").join("-"):it.t==="pgk"?k.split("").join(", "):k;return `<div class="kc"><b>${it.n}</b>${v}</div>`}).join("");
+$("keylist").innerHTML=sheetHTML("kunci");
 
 initVoice();
 </script>
